@@ -1,30 +1,66 @@
 # pdf2word-cn
 
-**把 PDF 变回能改的 Word，不是一堆文本框。** 学习单、讲义、试卷想改几个字，不用重排：段落还是段落，表格还是表格，着重号、下划线填空、页眉横线、答题空白和原分页都在。
+**把中文试卷和讲义转成可编辑的 Word。** 可以在填空线上打字、在表格中增行、让页码自动更新。适合 Word 或 WPS 导出的单栏文字型 PDF。
 
-> Turn Word-exported PDFs back into *editable* .docx: real paragraphs and tables instead of floating text boxes, with Chinese emphasis marks (着重号), fill-in blanks, headers and the original page breaks. Local CLI + Python API.
+Convert text-based Chinese PDFs into editable Word documents locally. The converter reconstructs paragraphs, ruled tables, fill-in blanks and native Chinese emphasis marks. When LibreOffice is available, the agent can compare the original and rendered pages side by side. Scanned pages need OCR first. Complex formulas and multi-column layouts may need manual review.
 
-![原件与转换结果对比](docs/images/compare.png)
+![合成学习单，左侧是原 PDF，右侧是 Word 回渲](docs/images/compare.png)
 
-<sub>左：原 PDF；右：pdf2word 生成的 docx 经 LibreOffice 渲染（LibreOffice 不画字下着重号，docx 里存的是 Word 着重号格式）。样本为合成学习单（`tests/fixtures.py`）。</sub>
+<sub>示例来自 tests/fixtures.py。LibreOffice 可能不显示字下着重号，Word 文件中保留对应格式。</sub>
 
-```bash
-pip install git+https://github.com/starCarlos/pdf2word-cn
-pdf2word 讲义.pdf          # 在同目录生成 讲义.docx，不覆盖已有文件
+## 交给 AI 助手
+
+在支持 Agent Skills 和本地 Python 的客户端使用。终端执行以下命令安装 [Skill](skills/pdf2word-cn/SKILL.md)。
+
+```sh
+npx skills add starCarlos/pdf2word-cn --skill pdf2word-cn
 ```
 
-Python ≥ 3.9 · MIT · 本地运行，文件不出本机 · 不用 Docker · 2–5 页的文档约 0.5 秒一份
+Claude Code 用户也可以在会话中使用插件入口。两种方式选一种即可。
+
+```text
+/plugin install pdf2word-cn --marketplace starCarlos/pdf2word-cn
+```
+
+**首次准备转换引擎**　安装 Skill 只添加指令和脚本。下载源码或解压平台包，在含有 SKILL.md 的目录执行以下命令。使用源码仓库时该目录为 `skills/pdf2word-cn`。也可以让助手在获准的独立 Python 环境里完成这一步。需要 Python 3.9+，推荐 3.12。
+
+```sh
+python3 -m venv "$HOME/.venvs/pdf2word-cn"
+"$HOME/.venvs/pdf2word-cn/bin/python" -m pip install -r scripts/requirements.txt
+```
+
+Windows PowerShell 用户在同一目录运行以下命令。
+
+```powershell
+py -3 -m venv "$HOME/.venvs/pdf2word-cn"
+& "$HOME/.venvs/pdf2word-cn/Scripts/python.exe" -m pip install -r scripts/requirements.txt
+```
+
+告诉助手使用刚才的虚拟环境，然后附上 PDF。
+
+> 请把这份学习单转成可编辑的 Word，保留填空线和表格。核对分页，告诉我哪些地方还要手动改。
+
+首次安装会下载固定版本的引擎及依赖。转换脚本在运行它的机器上处理文件，不调用在线转换服务。使用云端助手前，请确认文件允许上传到该环境。安装 LibreOffice 后，脚本默认在输出目录旁创建独立的逐页对照文件夹。未安装时仍生成 Word，并说明未核对版面。
+
+## 只用命令行
+
+```sh
+python3 -m pip install git+https://github.com/starCarlos/pdf2word-cn
+pdf2word 讲义.pdf
+```
+
+Python ≥ 3.9 · MIT · [平台发布说明与打包方法](docs/publishing.md)
 
 ## 适合什么，不适合什么
 
 - ✅ Word / WPS 导出的文字型 PDF：讲义、学习单、试卷、课堂实录这类单栏文档。
-- ✅ 拿到 PDF 还要接着改：换题目、改数字、删段落，改完版面不乱。
+- ✅ 拿到 PDF 还要接着改：换题目、改数字、删段落。请在交付前核对分页。
 - ❌ 扫描件、拍照件（没有文字层）：会整页当图片插入并给出提示，需要先 OCR。
 - ❌ 多栏排版、杂志海报、公式密集的论文：能转，效果会差一些。
 
 ## 和现成方案差在哪
 
-把 PDF 转成 Word，常见的开源方案有两类：
+下表对照两种开源转换方法。
 
 - **LibreOffice 导入**。[Stirling-PDF](https://github.com/Stirling-Tools/Stirling-PDF)、[ConvertX](https://github.com/C4illin/ConvertX) 的 PDF 转 Word 都调用它。它把每一行字放进一个绝对定位的**浮动文本框**：看起来和原件一样，一改字就错位，不会自动换行，表格也不是表格。
 - **[pdf2docx](https://github.com/ArtifexSoftware/pdf2docx)**。会重建段落和表格，思路最接近。在中文文档上常见行距被撑大、页数膨胀，着重号变成一串"．"字符，下划线填空丢失。
@@ -53,7 +89,7 @@ pdf2word 按 PDF 里每个字的坐标、字体、字号、颜色和渲染方式
 
 <sub>* 把 docx 渲染回 PDF 后与原件逐字比对（`pdf2word check`）；学习单剩下的 1.2% 是线段图上的标注，已作为图片保留。</sub>
 
-<sub>关于 pdf2docx 的版本：表里测的是 0.5.8（2024-01 发布）。2026 年 2 月起 Artifex 接手，连发 0.5.9–0.5.13（0.5.12 起改为 MIT；依赖下限提到 PyMuPDF ≥ 1.26.7），同时注明不再积极维护、交给社区。0.5.13 没有重测，上面的结论只对 0.5.8 成立。</sub>
+<sub>关于 pdf2docx 的版本：表里测的是 0.5.8（2024-01 发布）。2026 年 2 月起 Artifex 接手，连发 0.5.9–0.5.13（0.5.12 起改为 MIT；依赖下限提到 PyMuPDF ≥ 1.26.7），同时注明不再积极维护、交给社区。上表仅对应 0.5.8。另用 0.5.13 单进程默认设置复测同一合成学习单，LibreOffice 回渲为 3 页，pdf2word 为 2 页。该结果不代表其他文档。</sub>
 
 ## 顺带的工具箱
 

@@ -1,0 +1,16 @@
+{
+  "name": "pdf2word-cn-tools",
+  "owner": {
+    "name": "starCarlos"
+  },
+  "plugins": [
+    {
+      "name": "pdf2word-cn",
+      "source": "./",
+      "description": "Editable Chinese worksheets from text PDFs, with optional LibreOffice comparisons."
+    }
+  ],
+  "metadata": {
+    "description": "Local PDF to editable Word conversion for Chinese teaching materials."
+  }
+}
