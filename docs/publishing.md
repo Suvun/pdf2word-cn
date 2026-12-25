@@ -16,7 +16,7 @@
 
 **关键词**　PDF 转 Word、试卷还原、讲义、学习单、可编辑表格、填空线、DOCX、PDF to Word、Chinese worksheets
 
-**代码**　[starCarlos/pdf2word-cn](https://github.com/starCarlos/pdf2word-cn) · [Skill 子目录](../skills/pdf2word-cn) · [图标](../.claude-plugin/icon.png) · [首屏对照图](images/compare.png)
+**代码**　[Suvun/pdf2word-cn](https://github.com/Suvun/pdf2word-cn) · [Skill 子目录](../skills/pdf2word-cn) · [图标](../.claude-plugin/icon.png) · [首屏对照图](images/compare.png)
 
 **示范请求**
 
@@ -50,17 +50,17 @@ claude plugin validate .
 
 ## 按渠道提交
 
-**先检查公开版本。** 以下 GitHub 入口只有在包含技能目录的版本已推送后才生效。用未登录浏览器查看 [SKILL.md](https://github.com/starCarlos/pdf2word-cn/blob/main/skills/pdf2word-cn/SKILL.md) 和 [插件清单](https://github.com/starCarlos/pdf2word-cn/blob/main/.claude-plugin/plugin.json)。先搜名称和作者，避免交叉收录后重复提交。网页字段与许可按实际提交页复核。
+**先检查公开版本。** 以下 GitHub 入口只有在包含技能目录的版本已推送后才生效。用未登录浏览器查看 [SKILL.md](https://github.com/Suvun/pdf2word-cn/blob/main/skills/pdf2word-cn/SKILL.md) 和 [插件清单](https://github.com/Suvun/pdf2word-cn/blob/main/.claude-plugin/plugin.json)。先搜名称和作者，避免交叉收录后重复提交。网页字段与许可按实际提交页复核。
 
 | 渠道 | 操作与限制 |
 |---|---|
-| [skills.sh](https://www.skills.sh/docs/faq) | 公开仓库后运行 `npx skills add starCarlos/pdf2word-cn --list` 验证识别。README 中提供单项安装命令。榜单依赖真实用户的安装统计。 |
+| [skills.sh](https://www.skills.sh/docs/faq) | 公开仓库后运行 `npx skills add Suvun/pdf2word-cn --list` 验证识别。README 中提供单项安装命令。榜单依赖真实用户的安装统计。 |
 | [腾讯 SkillHub](https://www.skillhub.cn/) | 个人入口需实名和审核。按当前页面要求选技能目录或对应层级的 ZIP，预览时确认脚本和 requirements.txt 都在。未确认当前表单的 ZIP 层级。 |
 | [Skills Directory](https://app.skillsdirectory.com/submit) | 登录后提交仓库或具体 Skill 地址，按表单要求选用，优先使用英文标题和示例。 |
 | [LobeHub](https://lobehub.com/docs/usage/community/become-a-creator) | Skills → Submit Repository，选择公开仓库。若客户端不支持本地 Python，注明仅可下载到兼容环境使用。 |
 | [SkillsMP](https://skillsmp.com/) | 公开后搜索仓库确认索引。没有保证收录时间。 |
 | [Claude 插件目录](https://claude.com/docs/plugins/submit) | 用有权限的付费账户在[开发者入口](https://claude.ai/directory/manage)选择 Plugin bundle，指定仓库根目录。门户 Validate 后再提交审核，插件与 Skill 选一种安装。 |
-| [WorkBuddy](https://open.workbuddy.cn/docs/skill) | 先看 SkillHub 分类是否已有同一版本。独立上架需开发者资质，核对专版作者 starCarlos 与入驻主体是否一致。 |
+| [WorkBuddy](https://open.workbuddy.cn/docs/skill) | 先看 SkillHub 分类是否已有同一版本。独立上架需开发者资质，核对专版作者 Suvun 与入驻主体是否一致。 |
 | [ClawHub](https://docs.openclaw.ai/clawhub/skill-format) | **暂缓。** 强制 MIT-0，当前封装与引擎均按 MIT 准备。需权利人确认封装可另授 MIT-0，再生成许可匹配的独立版本。不要直接提交当前包。 |
 | [Claude Code Templates](https://github.com/davila7/claude-code-templates#contributing) | 依维护方贡献规范单独开 PR。先确认外部 Python 依赖可接受。 |
 | [TRAE 轻量版](https://docs.coze.cn/guides_skill_faq) | 先在其环境部署并跑合成样例，再提交封面和案例。更新需重新审核。 |

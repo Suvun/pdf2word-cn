@@ -13,13 +13,13 @@ Convert text-based Chinese PDFs into editable Word documents locally. The conver
 在支持 Agent Skills 和本地 Python 的客户端使用。终端执行以下命令安装 [Skill](skills/pdf2word-cn/SKILL.md)。
 
 ```sh
-npx skills add starCarlos/pdf2word-cn --skill pdf2word-cn
+npx skills add Suvun/pdf2word-cn --skill pdf2word-cn
 ```
 
 Claude Code 用户也可以在会话中使用插件入口。两种方式选一种即可。
 
 ```text
-/plugin install pdf2word-cn --marketplace starCarlos/pdf2word-cn
+/plugin install pdf2word-cn --marketplace Suvun/pdf2word-cn
 ```
 
 **首次准备转换引擎**　安装 Skill 只添加指令和脚本。下载源码或解压平台包，在含有 SKILL.md 的目录执行以下命令。使用源码仓库时该目录为 `skills/pdf2word-cn`。也可以让助手在获准的独立 Python 环境里完成这一步。需要 Python 3.9+，推荐 3.12。
@@ -45,7 +45,7 @@ py -3 -m venv "$HOME/.venvs/pdf2word-cn"
 ## 只用命令行
 
 ```sh
-python3 -m pip install git+https://github.com/starCarlos/pdf2word-cn
+python3 -m pip install git+https://github.com/Suvun/pdf2word-cn
 pdf2word 讲义.pdf
 ```
 
@@ -113,9 +113,9 @@ pdf2word 按 PDF 里每个字的坐标、字体、字号、颜色和渲染方式
 ## 安装
 
 ```bash
-pip install git+https://github.com/starCarlos/pdf2word-cn
+pip install git+https://github.com/Suvun/pdf2word-cn
 # 或者用 pipx 装成独立命令
-pipx install git+https://github.com/starCarlos/pdf2word-cn
+pipx install git+https://github.com/Suvun/pdf2word-cn
 ```
 
 装好后的命令是 `pdf2word`，Python 里 `import pdf2word`。需要 Python ≥ 3.9。
@@ -181,7 +181,7 @@ merge(['a.pdf', 'b.pdf:1-3'], 'all.pdf')
 
 ## 转坏了怎么办
 
-到 [Issues](https://github.com/starCarlos/pdf2word-cn/issues) 说一声。最有用的信息是 `pdf2word 文件.pdf --check` 打印的报告，加上出问题那一页的截图；文档不方便公开的话，只贴报告也行。
+到 [Issues](https://github.com/Suvun/pdf2word-cn/issues) 说一声。最有用的信息是 `pdf2word 文件.pdf --check` 打印的报告，加上出问题那一页的截图；文档不方便公开的话，只贴报告也行。
 
 ## 开发
 

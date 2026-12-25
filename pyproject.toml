@@ -10,7 +10,7 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.9"
-authors = [{name = "starCarlos"}]
+authors = [{name = "Suvun"}]
 keywords = ["pdf", "docx", "word", "pdf-to-word", "chinese", "converter"]
 classifiers = [
   "Programming Language :: Python :: 3",
@@ -33,7 +33,7 @@ test = ["pytest>=7", "reportlab>=4,<4.3"]
 pdf2word = "pdf2word.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/starCarlos/pdf2word-cn"
+Homepage = "https://github.com/Suvun/pdf2word-cn"
 
 [tool.setuptools.packages.find]
 where = ["src"]

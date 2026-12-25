@@ -2,10 +2,10 @@
   "name": "pdf2word-cn",
   "version": "1.0.0",
   "description": "Convert text-based Chinese worksheets and handouts to editable DOCX with native tables, blanks and optional page comparisons.",
-  "homepage": "https://github.com/starCarlos/pdf2word-cn",
-  "repository": "https://github.com/starCarlos/pdf2word-cn",
+  "homepage": "https://github.com/Suvun/pdf2word-cn",
+  "repository": "https://github.com/Suvun/pdf2word-cn",
   "license": "MIT",
   "author": {
-    "name": "starCarlos"
+    "name": "Suvun"
   }
 }
